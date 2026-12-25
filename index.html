@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BLX Watches | Private Access: Drop 01</title>
+<meta name="description" content="Drop 01: 20 numbered pieces. 38mm 316L steel, forged carbon dial. Hand-assembled and regulated in Britain.">
+<style>
+:root{--bg:#050507;--card:#0A0A0D;--line:rgba(215,220,230,.16);--ink:#F3F4F6;--mute:#9A9DA8;--lume:#8FE3FF;--accent:#E8EAEE;--glow:rgba(190,200,220,.12);--sans:Avenir Next,Avenir,Century Gothic,Futura,system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+body.lume{--accent:var(--lume);--glow:rgba(143,227,255,.28);--line:rgba(143,227,255,.45)}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--lume);outline-offset:3px}
+.logo{width:132px;height:auto;fill:var(--ink)}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.06em}
+
+/* storefront */
+#store{position:fixed;inset:0;overflow:hidden;opacity:.18;pointer-events:none;user-select:none}
+.wrap{max-width:1100px;margin:auto;padding:24px 20px 60px}
+header{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.product{display:grid;gap:36px;margin-top:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+.frame{position:relative;aspect-ratio:1;overflow:hidden;background:linear-gradient(135deg,#1c1d22,#08080a 45%,#2a2c33 70%,#0c0c0f);border:1px solid var(--line)}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dial{position:absolute;inset:19%;border-radius:50%;border:8px solid #6d717a;background:repeating-conic-gradient(from 20deg,#111216 0 9deg,#24262c 14deg,#0b0c0f 23deg)}
+.dial:before,.dial:after{content:"";position:absolute;left:calc(50% - 1.5px);bottom:50%;width:3px;height:32%;background:var(--accent);transform-origin:bottom;transform:rotate(-52deg);box-shadow:0 0 8px var(--glow)}
+.dial:after{height:42%;transform:rotate(58deg)}
+.cap{position:absolute;left:10px;bottom:8px;color:var(--mute)}
+h2{font-size:34px;font-weight:500;line-height:1.1}
+.price{font:28px var(--mono);margin:12px 0}
+dl{margin:20px 0;border-top:1px solid var(--line)}
+dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--mute)}dd{text-align:right}
+.serials{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0 18px}
+.serials button{min-height:44px;background:none;border:1px solid var(--line);font:12px var(--mono);cursor:pointer}
+.serials button[aria-pressed=true]{background:var(--ink);color:#000}
+.cta{width:100%;min-height:52px;border:0;border-radius:2px;background:linear-gradient(180deg,#fff,#c9ccd3);color:#08080a;font-weight:700;letter-spacing:.08em;cursor:pointer}
+.cta:disabled{background:#2a2b30;color:#8b8e96;cursor:not-allowed}
+
+/* lock layer */
+#lock{position:fixed;inset:0;z-index:5;overflow-y:auto;display:flex;padding:max(16px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);background:radial-gradient(circle at 50% 30%,transparent,rgba(0,0,0,.65))}
+.card{width:100%;max-width:440px;margin:auto;padding:22px;text-align:center;background:rgba(10,10,13,.93);border:1px solid var(--line);border-radius:6px;box-shadow:0 0 70px var(--glow),0 30px 60px #000;transition:box-shadow .4s,border-color .4s}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.toggle{min-height:36px;padding:0 12px;background:none;border:1px solid var(--line);border-radius:40px;font-size:12px;cursor:pointer;color:var(--accent)}
+.badge{margin:18px 0 12px;color:var(--accent);font-size:10px}
+.card .frame{max-width:300px;margin:auto}
+h1{font-size:clamp(25px,7vw,32px);font-weight:500;line-height:1.15;margin:18px 0 8px;text-shadow:0 0 24px var(--glow)}
+.sub{color:var(--mute);font-size:14px}
+ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:16px 0}
+li{border:1px solid var(--line);padding:4px 8px;font:10px var(--mono);color:var(--accent)}
+input[type=email]{width:100%;min-height:52px;margin-bottom:8px;padding:0 14px;background:#000;border:1px solid var(--line);border-radius:2px;font-size:16px;text-align:center}
+.msg{padding:18px;border:1px solid var(--accent)}
+.err{color:#ffb4a8;font-size:13px;margin-top:8px}
+footer{margin-top:14px;color:var(--mute);font-size:11px}
+
+body.unlocked #store{position:static;opacity:1;pointer-events:auto;user-select:auto}
+.lume .dial{border-color:#3c6774;box-shadow:0 0 28px var(--glow)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="blx" viewBox="0 0 196 64">
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="196" height="64"><rect width="196" height="64" fill="#fff"/><line x1="0" y1="50" x2="196" y2="14" stroke="#000" stroke-width="7"/></mask>
+    <g mask="url(#cut)">
+      <path fill-rule="evenodd" d="M6 8H34C46 8 53 13 53 20.5C53 26 49 29.5 43 31C52 32 57 37 57 43.5C57 51.5 49 56 37 56H6V53L12 52V12L6 11ZM23 12V29H33C39 29 41 26 41 20.5S39 12 33 12ZM23 33V52H34C42 52 45 49 45 42.5S41 33 34 33Z"/>
+      <path d="M72 8H95V11L89 12V52H100C108 52 112 48 115 39H118L116 56H72V53L78 52V12L72 11Z"/>
+      <path d="M131 8H147L183 56H167Z"/><path d="M176 8H181L138 56H133Z"/>
+      <path d="M126 8H152V11H126ZM170 8H189V11H170ZM126 53H145V56H126ZM161 53H189V56H161Z"/>
+    </g>
+    <line x1="0" y1="50" x2="196" y2="14" stroke="#cfd3da" stroke-width="1.8"/>
+  </symbol>
+</svg>
+
+<main id="store" inert aria-hidden="true">
+  <div class="wrap">
+    <header><svg class="logo" role="img" aria-label="BLX"><use href="#blx"/></svg><span class="mono">DROP 01</span></header>
+    <div class="product">
+      <div class="grid">
+        <div class="frame"><div class="dial"></div><img src="drop01-hero.jpg" alt="BLX Drop 01 watch" onerror="this.remove()"><span class="cap mono">Front</span></div>
+        <div class="frame" style="background:repeating-conic-gradient(#0d0e11 0 11deg,#2b2d34 19deg,#101115 31deg)"><span class="cap mono">Forged carbon dial</span></div>
+        <div class="frame" style="background:linear-gradient(#111 25%,#9a9ea7 45%,#43464d 55%,#111 75%)"><span class="cap mono">Brushed 316L case</span></div>
+        <div class="frame"><div class="dial" style="border-color:#3c6774;--accent:#8FE3FF"></div><span class="cap mono">BGW9 lume</span></div>
+      </div>
+      <section>
+        <h2>Drop 01</h2>
+        <p class="price">£499.00 GBP</p>
+        <p>Free insured worldwide shipping.</p>
+        <dl>
+          <div><dt>Case</dt><dd>38mm brushed 316L stainless steel</dd></div>
+          <div><dt>Construction</dt><dd>Three-link sports case</dd></div>
+          <div><dt>Dial</dt><dd>Genuine marbled forged carbon</dd></div>
+          <div><dt>Lume</dt><dd>BGW9 ice-blue</dd></div>
+          <div><dt>Rating</dt><dd>10 ATM (100m) water-resistant</dd></div>
+          <div><dt>Build</dt><dd>Hand-assembled and regulated in Britain</dd></div>
+        </dl>
+        <p>Choose your serial number</p>
+        <div class="serials" id="serials"></div>
+        <button class="cta" id="buy" disabled>LOCKED — WAITLIST ONLY</button>
+        <p class="err" id="note" role="status"></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div id="lock" role="dialog" aria-modal="true" aria-labelledby="title">
+  <div class="card">
+    <div class="top">
+      <svg class="logo" role="img" aria-label="BLX"><use href="#blx"/></svg>
+      <button class="toggle" id="lume" aria-pressed="false">Lume Mode</button>
+    </div>
+    <p class="badge mono">DROP 01 • STRICTLY 20 NUMBERED PIECES (01/20 – 20/20)</p>
+    <div class="frame"><div class="dial"></div><img src="drop01-hero.jpg" alt="BLX Drop 01 watch" onerror="this.remove()"></div>
+    <h1 id="title">Private Access: Drop 01</h1>
+    <p class="sub">38mm brushed 316L stainless steel three-link sports case &amp; genuine marbled forged carbon dial. Hand-assembled and regulated in Britain. £499 • Free insured worldwide shipping.</p>
+    <ul><li>38MM 316L STEEL</li><li>FORGED CARBON</li><li>BGW9 ICE-BLUE LUME</li><li>10 ATM (100m) WATER-RESISTANT</li><li>UK REGULATED</li></ul>
+
+    <form id="form" action="YOUR_BREVO_FORM_ACTION_URL" method="POST">
+      <input type="email" name="EMAIL" placeholder="Your email address" aria-label="Email address" autocomplete="email" required>
+      <input type="text" name="email_address_check" hidden tabindex="-1" autocomplete="off">
+      <input type="hidden" name="locale" value="en">
+      <button class="cta" id="send">UNLOCK 5:00 PM PRIVATE LINK</button>
+      <p class="err" id="err" role="alert"></p>
+    </form>
+    <p class="msg" id="done" role="status" hidden></p>
+
+    <footer>Waitlist unlocks Friday 5:00 PM UK • Public access 7:00 PM UK (if stock remains) • Hand-Assembled &amp; Regulated in Britain</footer>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let serial=null;
+for(let i=1;i<=20;i++){
+  const b=document.createElement('button'), n=String(i).padStart(2,'0')+'/20';
+  b.type='button';b.textContent=n;b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{
+    [...$('serials').children].forEach(x=>x.setAttribute('aria-pressed',x===b));
+    serial=n;$('buy').textContent='RESERVE '+n;
+  };
+  $('serials').appendChild(b);
+}
+$('lume').onclick=e=>e.currentTarget.setAttribute('aria-pressed',document.body.classList.toggle('lume'));
+
+$('form').onsubmit=async e=>{
+  e.preventDefault();
+  const f=e.target, url=f.getAttribute('action'), live=url.startsWith('http');
+  $('send').disabled=true;$('err').textContent='';
+  try{
+    if(live) await fetch(url,{method:'POST',body:new FormData(f),mode:'no-cors'});
+    f.hidden=true;$('done').hidden=false;
+    $('done').textContent=live?'Request sent. Watch your inbox, and check spam, for your confirmation and private link.':'Preview only: no email was saved. Add your Brevo form URL to go live.';
+  }catch{
+    $('send').disabled=false;
+    $('err').textContent='That didn’t send. Check your connection and try again.';
+  }
+};
+
+// Preview: add ?unlock=true to the address
+if(new URLSearchParams(location.search).get('unlock')==='true'){
+  document.body.classList.add('unlocked');
+  $('lock').remove();
+  $('store').removeAttribute('inert');$('store').removeAttribute('aria-hidden');
+  $('buy').disabled=false;$('buy').textContent='SELECT A SERIAL';
+  $('buy').onclick=()=>$('note').textContent=serial?'Preview mode: '+serial+' selected. Checkout isn’t connected yet.':'Choose a serial number first.';
+}
+</script>
+</body>
+</html>
